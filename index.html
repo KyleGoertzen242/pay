@@ -1,180 +1,107 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>KYC Wallet - Base Mainnet</title>
+<title>KYC Wallet — Base</title>
 <style>
-:root {
-  color-scheme:dark;
-  --bg:#080d18;
-  --panel:#111b2d;
-  --line:#26364e;
-  --text:#f4f7ff;
-  --muted:#9fb0c7;
-  --blue:#36b8ff;
-  --green:#4ee1a0;
-  --red:#ff9696;
-  --gold:#f4c66d;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;
-}
-.app{max-width:520px;margin:auto;padding:18px 16px 100px}
-header{display:flex;justify-content:space-between;margin:12px 0 24px}
-.logo{font-size:21px;font-weight:900}
-.logo span{color:var(--blue)}
-.status{font-size:10px;color:var(--muted)}
-.card{
- background:linear-gradient(135deg,#123a62,#1260a2);
- padding:23px;border-radius:20px;margin-bottom:18px;
-}
-.panel{
- background:var(--panel);border:1px solid var(--line);
- border-radius:16px;padding:16px;margin-bottom:14px;
-}
-.muted{color:var(--muted);font-size:13px}
-.balance{font-size:36px;font-weight:850;margin:15px 0}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5}
-input,select{
- width:100%;padding:14px;margin:7px 0 13px;
- border-radius:10px;border:1px solid var(--line);
- background:#091323;color:white;
-}
-.primary{
- width:100%;padding:15px;border:0;border-radius:10px;
- background:var(--blue);color:#001322;font-weight:bold;
-}
-.secondary{
- padding:11px;border:1px solid var(--line);
- border-radius:9px;background:#1a2940;color:white;
-}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
-.action{background:var(--panel);color:white;border:1px solid var(--line);padding:17px 5px;border-radius:13px}
-.page{display:none}
-.page.active{display:block}
-h3{font-size:16px;margin:24px 0 12px}
-.address{overflow-wrap:anywhere;color:var(--blue);font-size:12px}
-.notice{font-size:12px;color:var(--gold);line-height:1.6}
-.small{font-size:11px;color:var(--muted);line-height:1.6}
-.tx{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
-.tx:last-child{border:0}
-.nav{
- position:fixed;bottom:0;left:0;right:0;
- max-width:520px;margin:auto;background:#111b2df5;
- display:flex;justify-content:space-around;
- padding:14px 3px;
-}
-.nav button{background:none;border:0;color:var(--muted);font-size:11px}
-.nav button.active{color:var(--blue)}
-#toast{
- display:none;position:fixed;bottom:80px;left:5%;
- width:90%;background:#233750;padding:14px;
- border-radius:10px;text-align:center;font-size:12px;
-}
+:root{color-scheme:dark;--bg:#080d18;--panel:#111b2d;--line:#26364e;--text:#f4f7ff;--muted:#9fb0c7;--blue:#36b8ff;--green:#4ee1a0;--red:#ff9696;--gold:#f4c66d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+.app{max-width:540px;margin:auto;padding:18px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin:10px 0 22px}
+.logo{font-size:21px;font-weight:900}.logo span{color:var(--blue)}
+.status{font-size:11px;color:var(--muted);text-align:right}
+.card{background:linear-gradient(135deg,#123a62,#1260a2);padding:22px;border-radius:18px;margin-bottom:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px}
+.muted{color:var(--muted);font-size:13px}.balance{font-size:35px;font-weight:800;margin:14px 0}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+input,select{width:100%;padding:13px;margin:7px 0 14px;border-radius:9px;border:1px solid var(--line);background:#091323;color:white}
+label{font-size:13px;color:var(--muted)}
+.primary,.secondary{padding:13px;border-radius:9px;font-weight:bold}
+.primary{width:100%;border:0;background:var(--blue);color:#001322}
+.secondary{border:1px solid var(--line);background:#1a2940;color:white}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.action{background:var(--panel);color:white;border:1px solid var(--line);padding:15px 5px;border-radius:12px}
+.page{display:none}.page.active{display:block}h3{font-size:16px;margin:22px 0 12px}
+.address{overflow-wrap:anywhere;color:var(--blue);font-size:12px;line-height:1.6}
+.notice{font-size:12px;color:var(--gold);line-height:1.6}.small{font-size:11px;color:var(--muted);line-height:1.6}
+.tx{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.7;overflow-wrap:anywhere}.tx:last-child{border:0}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:540px;margin:auto;background:#111b2df5;display:flex;justify-content:space-around;padding:13px 2px;z-index:5;border-top:1px solid var(--line)}
+.nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:4px}.nav button.active{color:var(--blue)}
+#toast{display:none;position:fixed;bottom:78px;left:5%;width:90%;max-width:500px;left:50%;transform:translateX(-50%);background:#233750;padding:13px;border-radius:10px;text-align:center;font-size:13px;z-index:10;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.row .secondary{white-space:nowrap}
+a{color:var(--blue)}hr{border:0;border-top:1px solid #ffffff30;margin:16px 0}
 </style>
 </head>
 <body>
 <div class="app">
-<header>
- <div class="logo">KYC<span>WALLET</span></div>
- <div class="status" id="status">NOT CONNECTED</div>
-</header>
+<header><div class="logo">KYC<span>WALLET</span></div><div class="status" id="status">NOT CONNECTED</div></header>
 
 <section id="home" class="page active">
  <div class="card">
   <div class="muted">KYC TOKEN BALANCE</div>
-  <div class="balance" id="balance">-- KYC</div>
-  <div class="muted" id="balanceNote">Connect your wallet</div>
-  <hr>
-  <div>ETH Balance: <b id="ethBalance">-- ETH</b></div>
-  <br>
-  <button class="secondary" onclick="refresh()">↻ Refresh</button>
+  <div class="balance" id="balance">— KYC</div>
+  <div class="muted" id="balanceNote">Connect your wallet to view balances</div>
+  <hr><div>ETH Balance: <b id="ethBalance">— ETH</b></div>
+  <br><button class="secondary" id="refreshBtn" onclick="refresh()">↻ Refresh balances</button>
  </div>
-
  <div class="actions">
   <button class="action" onclick="showPage('send')">↗<br>Send</button>
   <button class="action" onclick="showPage('receive')">↓<br>Receive</button>
   <button class="action" onclick="showPage('history')">◷<br>History</button>
  </div>
-
  <h3>Wallet information</h3>
- <div class="panel">
-  <div class="muted">PUBLIC WALLET ADDRESS</div>
-  <p id="homeAddress" class="address">Not connected</p>
+ <div class="panel"><div class="muted">PUBLIC WALLET ADDRESS</div><p id="homeAddress" class="address">Not connected</p>
   <button class="secondary" onclick="copyAddress()">Copy address</button>
-  <button class="primary" onclick="connectWallet()">Connect MetaMask</button>
+  <button class="primary" style="margin-top:10px" onclick="connectWallet()">Connect MetaMask</button>
  </div>
-
- <h3>Recent activity</h3>
- <div class="panel" id="recent">No transactions yet.</div>
+ <h3>Recent activity</h3><div class="panel" id="recent">No transactions yet.</div>
 </section>
 
 <section id="send" class="page">
- <h3>Send crypto</h3>
- <div class="panel">
-  <label>Asset</label>
-  <select id="asset">
-   <option value="KYC">KYC Token</option>
-   <option value="ETH">ETH</option>
-  </select>
-  <label>Recipient address</label>
-  <input id="recipient" placeholder="0x...">
-  <label>Amount</label>
-  <input id="amount" type="number" min="0" step="any" placeholder="0.00">
-  <button class="primary" onclick="send()">Review and send</button>
-  <p class="notice">Always verify the recipient and transaction in your wallet before confirming.</p>
+ <h3>Send crypto</h3><div class="panel">
+  <label for="asset">Asset</label><select id="asset"><option value="KYC">KYC Token</option><option value="ETH">ETH</option></select>
+  <label for="recipient">Recipient address</label><input id="recipient" placeholder="0x..." autocomplete="off">
+  <label for="amount">Amount</label><input id="amount" type="number" min="0" step="any" placeholder="0.00">
+  <button class="primary" id="sendBtn" onclick="sendTransaction()">Review and send</button>
+  <p class="notice">Check the recipient, network, asset and amount carefully. Transactions cannot normally be reversed.</p>
  </div>
 </section>
 
 <section id="receive" class="page">
- <h3>Receive crypto</h3>
- <div class="panel">
-  <p class="muted">YOUR PUBLIC ADDRESS</p>
-  <p id="receiveAddress" class="address">Not connected</p>
-  <button class="secondary" onclick="copyAddress()">Copy address</button>
-  <p class="notice">Only share your public address. Send Base assets using Base Mainnet.</p>
+ <h3>Receive crypto</h3><div class="panel"><p class="muted">YOUR PUBLIC ADDRESS</p>
+  <p id="receiveAddress" class="address">Not connected</p><button class="secondary" onclick="copyAddress()">Copy address</button>
+  <p class="notice">Share only your public address. Ask the sender to use Base Mainnet.</p>
  </div>
 </section>
 
 <section id="history" class="page">
- <h3>Transaction history</h3>
- <div class="panel" id="historyList">No transactions yet.</div>
- <button class="primary" onclick="openExplorer()">View on BaseScan</button>
+ <h3>Transaction history</h3><div class="panel" id="historyList">No transactions yet.</div>
+ <button class="primary" onclick="openExplorer()">View wallet on BaseScan</button>
+ <p class="small">This page records transactions submitted through this browser. For complete on-chain history, use BaseScan.</p>
 </section>
 
 <section id="settings" class="page">
- <h3>Wallet settings</h3>
- <div class="panel">
-  <p class="muted">CONNECTED WALLET</p>
-  <p class="address" id="settingsAddress">Not connected</p>
+ <h3>Wallet settings</h3><div class="panel">
+  <p class="muted">CONNECTED WALLET</p><p class="address" id="settingsAddress">Not connected</p>
   <button class="primary" onclick="connectWallet()">Connect wallet</button>
-  <button class="secondary" onclick="disconnectWallet()">Disconnect</button>
+  <button class="secondary" style="margin-top:9px" onclick="disconnectWallet()">Disconnect from this app</button>
  </div>
-
- <h3>KYC token contract</h3>
- <div class="panel">
-  <label>Official KYC ERC-20 contract address</label>
-  <input id="contract" placeholder="0x...">
-  <button class="primary" onclick="saveContract()">Save contract</button>
-  <p class="notice">The correct token contract must be verified before displaying a genuine KYC balance or sending tokens.</p>
+ <h3>KYC token</h3><div class="panel">
+  <label for="contract">KYC ERC-20 contract address on Base</label>
+  <input id="contract" placeholder="0x..." autocomplete="off">
+  <button class="primary" onclick="saveContract()">Save token contract</button>
   <div class="tx">Token symbol: <b id="symbol">Not loaded</b></div>
   <div class="tx">Decimals: <b id="decimals">Not loaded</b></div>
+  <p class="notice">Only enter the verified official KYC token contract. A token name or symbol alone does not prove that a contract is genuine.</p>
  </div>
-
- <h3>Network</h3>
- <div class="panel">
-  <div class="tx">Base Mainnet · Chain ID 8453</div>
+ <h3>Network</h3><div class="panel"><div class="tx">Base Mainnet · Chain ID 8453</div>
   <button class="primary" onclick="switchBase()">Switch to Base</button>
-  <p class="small">RPC: https://mainnet.base.org</p>
+  <p class="small">Network RPC: https://mainnet.base.org</p>
  </div>
 </section>
+</div>
 
 <nav class="nav">
  <button class="active" onclick="showPage('home',this)">⌂<br>Home</button>
@@ -183,267 +110,209 @@ h3{font-size:16px;margin:24px 0 12px}
  <button onclick="showPage('history',this)">◷<br>History</button>
  <button onclick="showPage('settings',this)">⚙<br>Settings</button>
 </nav>
-</div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
-
 const RPC='https://mainnet.base.org';
 const EXPLORER='https://basescan.org';
-const CHAIN='0x2105';
-const BASE=8453n;
-
+const CHAIN_ID='0x2105';
+const BASE_ID=8453n;
+const $=id=>document.getElementById(id);
 let wallet='';
 let contract=localStorage.getItem('kyc_contract')||'';
-let decimals=null;
-let symbol='KYC';
+let tokenDecimals=null;
+let tokenSymbol='KYC';
 let busy=false;
+let toastTimer;
 
-const $=id=>document.getElementById(id);
-
-function notify(msg){
- $('toast').textContent=msg;
- $('toast').style.display='block';
- setTimeout(()=>$('toast').style.display='none',4000);
+function notify(message){
+ const toast=$('toast');toast.textContent=message;toast.style.display='block';
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.style.display='none',4500);
 }
-
-function valid(a){return /^0x[a-fA-F0-9]{40}$/.test(a||'')}
-
+function validAddress(value){return /^0x[a-fA-F0-9]{40}$/.test(value||'');}
 function showPage(id,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
  if(button)button.classList.add('active');
- else document.querySelectorAll('.nav button').forEach(b=>{
-  if(b.textContent.includes(id==='home'?'Home':id))b.classList.add('active');
- });
+ else {const index={home:0,send:1,receive:2,history:3,settings:4}[id];if(index!==undefined)document.querySelectorAll('.nav button')[index].classList.add('active');}
 }
-
 async function rpc(method,params){
- const r=await fetch(RPC,{
-  method:'POST',
-  headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})
- });
- if(!r.ok)throw Error('Base RPC connection failed');
- const d=await r.json();
- if(d.error)throw Error(d.error.message);
- return d.result;
+ const response=await fetch(RPC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+ if(!response.ok)throw new Error('Could not reach Base Mainnet RPC.');
+ const data=await response.json();
+ if(data.error)throw new Error(data.error.message||'Base RPC error.');
+ return data.result;
 }
-
-function units(raw,d){
- const n=BigInt(raw),scale=10n**BigInt(d);
- const whole=n/scale;
- const fraction=(n%scale).toString().padStart(d,'0').slice(0,6).replace(/0+$/,'');
- return whole+(fraction?'.'+fraction:'');
+function formatUnits(raw,decimals){
+ const value=BigInt(raw),scale=10n**BigInt(decimals),whole=value/scale;
+ const fraction=(value%scale).toString().padStart(decimals,'0').slice(0,6).replace(/0+$/,'');
+ return whole.toString()+(fraction?'.'+fraction:'');
 }
-
-function parseAmount(value,d){
- if(!/^(0|[1-9]\d*)(\.\d+)?$/.test(value))throw Error('Invalid amount');
- const parts=value.split('.');
- if((parts[1]||'').length>d)throw Error('Too many decimal places');
- const scale=10n**BigInt(d);
- const amount=BigInt(parts[0])*scale+
- BigInt(((parts[1]||'')+'0'.repeat(d)).slice(0,d)||'0');
- if(amount<=0n)throw Error('Amount must be positive');
- return '0x'+amount.toString(16);
+function parseUnits(input,decimals){
+ if(!/^(0|[1-9]\d*)(\.\d+)?$/.test(input))throw new Error('Enter a valid positive amount.');
+ const [whole,fraction='']=input.split('.');
+ if(fraction.length>decimals)throw new Error('Too many decimal places for this asset.');
+ const value=BigInt(whole)*(10n**BigInt(decimals))+BigInt((fraction+'0'.repeat(decimals)).slice(0,decimals)||'0');
+ if(value<=0n)throw new Error('Amount must be greater than zero.');
+ return '0x'+value.toString(16);
 }
-
 async function switchBase(){
- if(!window.ethereum)throw notify('Install MetaMask first');
+ if(!window.ethereum)throw new Error('MetaMask was not detected. Open this page in a browser with MetaMask.');
  try{
-  await window.ethereum.request({
-   method:'wallet_switchEthereumChain',
-   params:[{chainId:CHAIN}]
-  });
- }catch(e){
-  if(e.code!==4902)throw e;
-  await window.ethereum.request({
-   method:'wallet_addEthereumChain',
-   params:[{
-    chainId:CHAIN,chainName:'Base',
-    nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},
-    rpcUrls:[RPC],blockExplorerUrls:[EXPLORER]
-   }]
-  });
+  await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN_ID}]});
+ }catch(error){
+  if(error.code!==4902)throw error;
+  await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:CHAIN_ID,chainName:'Base Mainnet',nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},rpcUrls:[RPC],blockExplorerUrls:[EXPLORER]}]});
+  await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN_ID}]});
  }
- notify('Base Mainnet selected');
+ const chain=await window.ethereum.request({method:'eth_chainId'});
+ if(BigInt(chain)!==BASE_ID)throw new Error('Please select Base Mainnet in MetaMask.');
 }
-
 async function connectWallet(){
  try{
-  if(!window.ethereum)throw Error('Open this page in MetaMask');
+  if(!window.ethereum)throw new Error('Install or open MetaMask to connect a wallet.');
   await switchBase();
   const accounts=await window.ethereum.request({method:'eth_requestAccounts'});
-  if(!accounts.length||!valid(accounts[0]))throw Error('No valid wallet address');
-  wallet=accounts[0];
-  updateAddress();
-  await refresh();
-  notify('Wallet connected');
- }catch(e){notify(e.message)}
+  if(!accounts.length||!validAddress(accounts[0]))throw new Error('No valid wallet account was returned.');
+  wallet=accounts[0];updateAddress();await refresh(false);notify('Wallet connected.');
+ }catch(error){notify(error.message||'Could not connect wallet.');}
 }
-
-function disconnectWallet(){
- wallet='';
- updateAddress();
- notify('Disconnected from this app');
-}
-
+function disconnectWallet(){wallet='';updateAddress();$('balance').textContent='— KYC';$('ethBalance').textContent='— ETH';$('balanceNote').textContent='Connect your wallet to view balances';notify('Disconnected from this app.');}
 function updateAddress(){
  $('homeAddress').textContent=wallet||'Not connected';
  $('receiveAddress').textContent=wallet||'Not connected';
  $('settingsAddress').textContent=wallet||'Not connected';
  $('status').textContent=wallet?'WALLET CONNECTED':'NOT CONNECTED';
+ $('status').style.color=wallet?'var(--green)':'var(--muted)';
 }
-
-async function getTokenDetails(){
- if(!contract)throw Error('Enter the official KYC token contract first');
- if(!valid(contract))throw Error('Invalid token contract');
+async function readTokenDetails(){
+ if(!contract)throw new Error('Add your official KYC token contract in Settings first.');
+ if(!validAddress(contract))throw new Error('The saved token contract address is invalid.');
  const code=await rpc('eth_getCode',[contract,'latest']);
- if(!code||code==='0x')throw Error('No token contract found on Base');
- const d=await rpc('eth_call',[{to:contract,data:'0x313ce567'},'latest']);
- decimals=Number(BigInt(d));
- if(!Number.isInteger(decimals)||decimals>36)throw Error('Invalid token decimals');
- const s=await rpc('eth_call',[{to:contract,data:'0x95d89b41'},'latest']);
- const h=s.slice(2);
- let decoded='';
+ if(!code||code==='0x')throw new Error('No contract was found at that address on Base.');
+ const rawDecimals=await rpc('eth_call',[{to:contract,data:'0x313ce567'},'latest']);
+ const d=Number(BigInt(rawDecimals));
+ if(!Number.isInteger(d)||d<0||d>36)throw new Error('The token returned invalid decimals.');
+ tokenDecimals=d;
+ // ERC-20 symbol() is optional in practice; handle both string and bytes32 responses.
  try{
-  if(h.length===64){
-   decoded=String.fromCharCode(...h.match(/.{2}/g).map(x=>parseInt(x,16))).replace(/\0/g,'');
-  }else{
-   const offset=Number(BigInt('0x'+h.slice(0,64)))*2;
-   const len=Number(BigInt('0x'+h.slice(offset,offset+64)));
-   decoded=new TextDecoder().decode(
-    Uint8Array.from(h.slice(offset+64,offset+64+len*2).match(/.{2}/g)||[],x=>parseInt(x,16))
-   );
+  const result=await rpc('eth_call',[{to:contract,data:'0x95d89b41'},'latest']);
+  const hex=result.slice(2);let decoded='';
+  if(hex.length===64)decoded=hex.match(/.{2}/g).map(x=>String.fromCharCode(parseInt(x,16))).join('').replace(/\0+$/,'');
+  else if(hex.length>=128){
+   const offset=Number(BigInt('0x'+hex.slice(0,64)))*2;
+   const length=Number(BigInt('0x'+hex.slice(offset,offset+64)));
+   if(Number.isSafeInteger(offset)&&Number.isSafeInteger(length)&&length>=0&&length<=128){
+    const bytes=hex.slice(offset+64,offset+64+length*2).match(/.{2}/g)||[];
+    decoded=new TextDecoder().decode(new Uint8Array(bytes.map(x=>parseInt(x,16))));
+   }
   }
- }catch(e){}
- symbol=decoded||'KYC';
- $('symbol').textContent=symbol;
- $('decimals').textContent=decimals;
+  if(decoded)tokenSymbol=decoded;
+ }catch(_){tokenSymbol='KYC';}
+ $('symbol').textContent=tokenSymbol;$('decimals').textContent=String(tokenDecimals);
 }
-
-async function refresh(){
- if(!wallet)return notify('Connect your wallet first');
+async function refresh(showMessage=true){
+ if(!wallet){if(showMessage)notify('Connect your wallet first.');return;}
+ const button=$('refreshBtn');button.disabled=true;
  try{
-  const [chain,eth]=await Promise.all([
-   rpc('eth_chainId',[]),
-   rpc('eth_getBalance',[wallet,'latest'])
-  ]);
-  if(BigInt(chain)!==BASE)throw Error('RPC is not connected to Base');
-  $('ethBalance').textContent=units(eth,18)+' ETH';
-  if(!contract){
-   $('balance').textContent='-- KYC';
-   $('balanceNote').textContent='Set the official KYC token contract in Settings';
-   return;
-  }
-  await getTokenDetails();
+  const [chain,eth]=await Promise.all([rpc('eth_chainId',[]),rpc('eth_getBalance',[wallet,'latest'])]);
+  if(BigInt(chain)!==BASE_ID)throw new Error('The Base RPC returned an unexpected network.');
+  $('ethBalance').textContent=formatUnits(eth,18)+' ETH';
+  if(!contract){$('balance').textContent='— KYC';$('balanceNote').textContent='Add the official token contract in Settings';if(showMessage)notify('ETH balance updated. Add your KYC contract to load token balance.');return;}
+  await readTokenDetails();
   const data='0x70a08231'+wallet.slice(2).toLowerCase().padStart(64,'0');
-  const result=await rpc('eth_call',[{to:contract,data},'latest']);
-  $('balance').textContent=units(result,decimals)+' '+symbol;
-  $('balanceNote').textContent='Live on-chain token balance';
-  notify('Balances updated');
- }catch(e){
-  $('balance').textContent='-- KYC';
-  notify('Balance error: '+e.message);
- }
+  const raw=await rpc('eth_call',[{to:contract,data},'latest']);
+  $('balance').textContent=formatUnits(raw,tokenDecimals)+' '+tokenSymbol;
+  $('balanceNote').textContent='Live balance on Base Mainnet';
+  if(showMessage)notify('Balances updated.');
+ }catch(error){
+  $('balance').textContent='— KYC';$('balanceNote').textContent=error.message||'Could not load token balance';
+  if(showMessage)notify('Balance error: '+(error.message||'Unknown error'));
+ }finally{button.disabled=false;}
 }
-
-function saveContract(){
- const c=$('contract').value.trim();
- if(!valid(c))return notify('Enter a valid contract address');
- contract=c;
- localStorage.setItem('kyc_contract',c);
- decimals=null;
- refresh();
+async function saveContract(){
+ const value=$('contract').value.trim();
+ if(!validAddress(value)){notify('Enter a valid 0x contract address.');return;}
+ contract=value;localStorage.setItem('kyc_contract',contract);tokenDecimals=null;tokenSymbol='KYC';
+ $('symbol').textContent='Checking…';$('decimals').textContent='Checking…';
+ try{
+  await readTokenDetails();notify('Token contract saved and checked on Base.');
+  if(wallet)await refresh(false);
+ }catch(error){$('symbol').textContent='Not verified';$('decimals').textContent='—';notify('Contract check failed: '+error.message);}
 }
-
-async function send(){
+async function sendTransaction(){
  if(busy)return;
- if(!wallet||!window.ethereum)return notify('Connect MetaMask first');
- const to=$('recipient').value.trim();
- const amount=$('amount').value.trim();
- const asset=$('asset').value;
- if(!valid(to))return notify('Invalid recipient');
- if(to.toLowerCase()===wallet.toLowerCase())return notify('Recipient cannot be your own wallet');
- if(!amount)return notify('Enter an amount');
- busy=true;
+ if(!wallet||!window.ethereum){notify('Connect MetaMask first.');return;}
+ const to=$('recipient').value.trim(),amount=$('amount').value.trim(),asset=$('asset').value;
+ if(!validAddress(to)){notify('Enter a valid recipient address.');return;}
+ if(to.toLowerCase()===wallet.toLowerCase()){notify('Recipient cannot be your own address.');return;}
+ if(!amount){notify('Enter an amount.');return;}
+ busy=true;$('sendBtn').disabled=true;
  try{
   await switchBase();
   const accounts=await window.ethereum.request({method:'eth_accounts'});
-  if(!accounts.length||accounts[0].toLowerCase()!==wallet.toLowerCase())throw Error('Wallet account changed');
-  let tx;
+  if(!accounts.length||accounts[0].toLowerCase()!==wallet.toLowerCase())throw new Error('Your MetaMask account changed. Reconnect your wallet.');
+  let transaction;
   if(asset==='ETH'){
-   tx={
-    from:wallet,to,
-    value:parseAmount(amount,18)
-   };
+   transaction={from:wallet,to,value:parseUnits(amount,18)};
   }else{
-   if(!contract)throw Error('Set the official KYC contract first');
-   await getTokenDetails();
-   const value=parseAmount(amount,decimals);
-   tx={
-    from:wallet,to:contract,
-    data:'0xa9059cbb'+to.slice(2).toLowerCase().padStart(64,'0')+
-    value.slice(2).padStart(64,'0')
-   };
+   await readTokenDetails();
+   const value=parseUnits(amount,tokenDecimals);
+   transaction={from:wallet,to:contract,data:'0xa9059cbb'+to.slice(2).toLowerCase().padStart(64,'0')+value.slice(2).padStart(64,'0')};
   }
-  const confirmed=confirm('Review transfer:\\nAsset: '+asset+'\\nAmount: '+amount+'\\nRecipient: '+to+'\\n\\nContinue to wallet approval?');
-  if(!confirmed)return;
-  const hash=await window.ethereum.request({
-   method:'eth_sendTransaction',params:[tx]
-  });
-  const list=JSON.parse(localStorage.getItem('kyc_history')||'[]');
-  list.unshift({hash,asset,amount,to,time:Date.now()});
-  localStorage.setItem('kyc_history',JSON.stringify(list.slice(0,100)));
-  renderHistory();
-  notify('Transaction submitted: '+hash.slice(0,12));
-  $('recipient').value='';
-  $('amount').value='';
- }catch(e){notify(e.message)}
- finally{busy=false}
+  const approved=confirm('Review this transfer:\\n\\nAsset: '+asset+'\\nAmount: '+amount+'\\nRecipient: '+to+'\\nNetwork: Base Mainnet\\n\\nContinue to MetaMask for final approval?');
+  if(!approved)return;
+  const hash=await window.ethereum.request({method:'eth_sendTransaction',params:[transaction]});
+  const history=loadHistory();history.unshift({hash,asset,amount,to,time:Date.now()});saveHistory(history.slice(0,100));renderHistory();
+  notify('Transaction submitted. View it on BaseScan in History.');
+  $('recipient').value='';$('amount').value='';
+ }catch(error){notify(error.message||'Transaction failed.');}
+ finally{busy=false;$('sendBtn').disabled=false;}
 }
-
+function loadHistory(){try{const value=JSON.parse(localStorage.getItem('kyc_history')||'[]');return Array.isArray(value)?value:[];}catch(_){return[];}}
+function saveHistory(items){localStorage.setItem('kyc_history',JSON.stringify(items));}
 function renderHistory(){
- const list=JSON.parse(localStorage.getItem('kyc_history')||'[]');
- const html=list.map(t=>
- '<div class="tx"><b>'+t.asset+' '+t.amount+'</b><br>'+
- new Date(t.time).toLocaleString()+'<br>'+
- '<a style="color:#36b8ff" href="'+EXPLORER+'/tx/'+encodeURIComponent(t.hash)+'" target="_blank" rel="noopener">View transaction</a></div>'
- ).join('')||'No transactions yet';
- $('historyList').innerHTML=html;
- $('recent').innerHTML=html;
+ const list=loadHistory();
+ for(const target of [$('historyList'),$('recent')]){
+  target.replaceChildren();
+  if(!list.length){target.textContent='No transactions submitted through this browser yet.';continue;}
+  list.slice(0,target.id==='recent'?3:100).forEach(item=>{
+   const row=document.createElement('div');row.className='tx';
+   const title=document.createElement('b');title.textContent=(item.asset||'Transaction')+' '+(item.amount||'');
+   const date=document.createElement('div');date.textContent=item.time?new Date(item.time).toLocaleString():'Date unavailable';
+   const link=document.createElement('a');link.href=EXPLORER+'/tx/'+encodeURIComponent(item.hash||'');link.target='_blank';link.rel='noopener noreferrer';link.textContent='View on BaseScan';
+   row.append(title,date,link);target.append(row);
+  });
+ }
 }
-
 async function copyAddress(){
- if(!wallet)return notify('Connect a wallet first');
- try{
-  await navigator.clipboard.writeText(wallet);
-  notify('Address copied');
- }catch(e){notify('Clipboard unavailable')}
+ if(!wallet){notify('Connect a wallet first.');return;}
+ try{await navigator.clipboard.writeText(wallet);notify('Wallet address copied.');}
+ catch(_){notify('Clipboard access unavailable. Copy the address shown on screen.');}
 }
-
-function openExplorer(){
- if(!wallet)return notify('Connect a wallet first');
- window.open(EXPLORER+'/address/'+encodeURIComponent(wallet),'_blank','noopener');
-}
+function openExplorer(){if(!wallet){notify('Connect a wallet first.');return;}window.open(EXPLORER+'/address/'+encodeURIComponent(wallet),'_blank','noopener,noreferrer');}
 
 if(window.ethereum){
  window.ethereum.on?.('accountsChanged',accounts=>{
-  wallet=accounts?.length&&valid(accounts[0])?accounts[0]:'';
-  updateAddress();
-  if(wallet)refresh();
+  wallet=accounts?.length&&validAddress(accounts[0])?accounts[0]:'';
+  updateAddress();if(wallet)refresh(false);else disconnectWallet();
  });
- window.ethereum.on?.('chainChanged',()=>{if(wallet)refresh()});
+ window.ethereum.on?.('chainChanged',()=>{if(wallet)refresh(false);});
 }
-
-$('contract').value=contract;
-updateAddress();
-renderHistory();
-
-if(contract){
- $('balanceNote').textContent='Token contract saved; connect your wallet to load balance';
-}
+$('contract').value=contract;updateAddress();renderHistory();
+(async()=>{
+ if(!window.ethereum)return;
+ try{
+  const accounts=await window.ethereum.request({method:'eth_accounts'});
+  if(accounts.length&&validAddress(accounts[0])){
+   wallet=accounts[0];updateAddress();
+   const chain=await window.ethereum.request({method:'eth_chainId'});
+   if(BigInt(chain)===BASE_ID)await refresh(false);
+   else $('balanceNote').textContent='Switch MetaMask to Base Mainnet to load balances';
+  }
+ }catch(_){/* User can connect manually. */}
+})();
 </script>
 </body>
 </html>
